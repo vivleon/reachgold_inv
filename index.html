@@ -19,7 +19,7 @@
             --gold-secondary: #AA8A2E;
             --gold-light: #F9F1D0;
             --bg-deep: #050505;
-            --bg-card: rgba(20, 20, 20, 0.7);
+            --bg-card: rgba(20, 20, 20, 0.75);
             --text-main: #EAEAEA;
             --text-muted: #B0B0B0;
             --danger-red: #FF3333;
@@ -86,6 +86,7 @@
         
         .slide {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            /* Optimized padding to prevent overflow */
             padding: 70px 5% 40px 5%; 
             display: flex; flex-direction: column; align-items: center;
             opacity: 0; pointer-events: none; z-index: 0;
@@ -96,12 +97,14 @@
         
         .slide.active { opacity: 1; pointer-events: auto; z-index: 10; }
 
-        /* --- Background Images --- */
+        /* --- Background Images (Specific Slides) --- */
         #slide-3 { /* Ecosystem */
-            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)), url('https://i.ibb.co/21ZdhHXV/Kakao-Talk-20251021-144436640-02.jpg');
+            /* Using Photo 02 */
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.95)), url('https://i.ibb.co/21ZdhHXV/Kakao-Talk-20251021-144436640-02.jpg');
             background-size: cover; background-position: center;
         }
         #slide-contact { /* Contact */
+            /* Using Photo 01 */
             background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.7)), url('https://i.ibb.co/h1VT709W/Kakao-Talk-20251021-144436640-01.jpg');
             background-size: cover; background-position: center;
         }
@@ -114,7 +117,7 @@
         }
 
         h1 {
-            font-family: 'Cinzel', serif; font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-family: 'Cinzel', serif; font-size: clamp(2.5rem, 5vw, 4rem);
             background: linear-gradient(to right, #D4AF37, #FFF, #D4AF37);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             margin-bottom: 10px; text-align: center;
@@ -122,12 +125,12 @@
         }
         h2 {
             font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-            color: #fff; margin-bottom: 15px; text-align: center;
+            color: #fff; margin-bottom: 20px; text-align: center;
             border-bottom: 2px solid var(--gold-primary); padding-bottom: 5px;
         }
         p {
-            font-size: clamp(0.9rem, 1.1vw, 1.1rem); color: var(--text-muted); line-height: 1.5;
-            text-align: center; max-width: 900px; margin-bottom: 20px;
+            font-size: clamp(0.85rem, 1vw, 1rem); color: var(--text-muted); line-height: 1.5;
+            text-align: center; max-width: 900px; margin-bottom: 25px;
         }
 
         /* --- Grid System --- */
@@ -149,28 +152,30 @@
         .card h3 { font-size: 1.1rem; margin-bottom: 5px; color: #fff; }
         .card p { text-align: left; font-size: 0.85rem; margin-bottom: 0; color: #ccc; }
 
-        /* --- Investment Tier Cards (Stacked Logic) --- */
-        .tier-container {
-            display: flex; justify-content: center; gap: 15px; width: 100%; flex-wrap: nowrap;
-            margin-top: 10px; align-items: stretch;
+        /* --- Investment Tier Cards (The Deal) --- */
+        .deal-container {
+            display: flex; justify-content: center; gap: 15px; width: 100%; 
+            margin-top: 10px; flex-wrap: wrap;
         }
-        .tier-card {
-            flex: 1; background: linear-gradient(160deg, #151515, #0a0a0a);
-            border: 1px solid #444; border-radius: 8px; padding: 15px 10px;
-            text-align: center; min-width: 0; transition: 0.3s; position: relative;
+        .deal-card {
+            flex: 1; min-width: 180px; max-width: 250px;
+            background: linear-gradient(160deg, #151515, #0a0a0a);
+            border: 1px solid #444; border-radius: 8px; padding: 15px;
+            text-align: center; transition: 0.3s; position: relative;
             display: flex; flex-direction: column;
         }
-        .tier-card:hover { transform: scale(1.03); border-color: var(--gold-primary); z-index: 2; }
-        .tier-card.active-tier { border: 2px solid var(--gold-primary); background: linear-gradient(160deg, #252010, #0a0a0a); }
+        .deal-card:hover { transform: scale(1.05); border-color: var(--gold-primary); z-index: 2; }
+        .deal-card.active-deal { border: 2px solid var(--gold-primary); background: linear-gradient(160deg, #2a220a, #0a0a0a); }
         
-        .tier-header { font-size: 0.8rem; color: #888; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 1px;}
-        .tier-slots { font-size: 1.2rem; font-weight: bold; color: #fff; margin-bottom: 5px; }
-        .tier-price { font-family: 'Cinzel'; font-size: 1.1rem; color: var(--gold-primary); margin-bottom: 10px; }
-        .tier-divider { height: 1px; background: #333; margin: 10px 0; }
-        .tier-features { list-style: none; padding: 0; text-align: left; font-size: 0.75rem; color: #ccc; margin-top: auto; }
-        .tier-features li { padding: 4px 0; border-bottom: 1px solid #222; display: flex; align-items: flex-start; }
-        .tier-features i { color: var(--success-green); margin-right: 5px; margin-top: 3px; font-size: 0.7rem; }
-        .plus-badge { background: var(--success-green); color: #000; font-size: 0.6rem; padding: 1px 4px; border-radius: 3px; margin-left: 5px; font-weight: bold;}
+        .deal-header { font-size: 0.8rem; color: #888; text-transform: uppercase; margin-bottom: 5px; }
+        .deal-slots { font-size: 1.2rem; font-weight: bold; color: #fff; margin-bottom: 5px; }
+        .deal-price { font-family: 'Cinzel'; font-size: 1.3rem; color: var(--gold-primary); margin-bottom: 10px; }
+        .deal-divider { height: 1px; background: #333; margin: 10px 0; }
+        .deal-features { list-style: none; padding: 0; text-align: left; font-size: 0.75rem; color: #ccc; margin-top: auto; }
+        .deal-features li { padding: 4px 0; border-bottom: 1px solid #222; display: flex; align-items: center; }
+        .deal-features i { color: var(--success-green); margin-right: 5px; font-size: 0.7rem; }
+        
+        .badge { background: var(--gold-primary); color: #000; font-size: 0.6rem; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: auto; }
 
         /* --- Comparison Table --- */
         .comp-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
@@ -185,7 +190,7 @@
             padding: 20px; width: 100%; max-width: 700px; margin: 0 auto;
         }
         .sim-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .sim-label { font-size: 0.9rem; color: #fff; width: 120px; }
+        .sim-label { font-size: 0.9rem; color: #fff; width: 140px; }
         .sim-val-display { font-family: 'Cinzel'; color: var(--gold-primary); font-size: 1.1rem; width: 100px; text-align: right; }
         input[type=range] { flex: 1; margin: 0 15px; accent-color: var(--gold-primary); cursor: pointer; height: 4px; }
         
@@ -216,8 +221,8 @@
                 border-bottom: 1px solid #222;
             }
             .grid-2, .grid-3 { grid-template-columns: 1fr; }
-            .tier-container { flex-direction: column; }
-            .tier-card { width: 100%; margin-bottom: 10px; }
+            .deal-container { flex-direction: column; align-items: center; }
+            .deal-card { width: 100%; max-width: 350px; margin-bottom: 10px; }
             .nav-arrow { display: none; }
             .logo-text { display: none; }
             h1 { font-size: 1.8rem; }
@@ -252,7 +257,7 @@
 
     <div id="deck-container">
 
-        <!-- Slide 1: Main Title (Cleaned Background) -->
+        <!-- Slide 1: Main Title (Clean Dark Gradient) -->
         <div class="slide active" id="slide-1">
             <div class="content-wrapper">
                 <div style="margin-bottom: 30px;">
@@ -265,7 +270,7 @@
                     Bridging the $15B Gold Market with AI-driven accessibility.
                 </p>
                 <div style="margin-top: 30px; border: 1px solid var(--gold-primary); padding: 10px 30px; border-radius: 30px; color: var(--gold-primary); background: rgba(212,175,55,0.1);">
-                    <i class="fas fa-lock"></i> <span data-key="s1_status">5 Strategic Slots Available</span>
+                    <i class="fas fa-lock"></i> <span data-key="s1_status">5 Strategic Slots Open</span>
                 </div>
             </div>
         </div>
@@ -322,7 +327,8 @@
                             </div>
                         </div>
                     </div>
-                    <div><!-- Spacer --></div> 
+                    <!-- Empty div for photo visibility -->
+                    <div></div> 
                 </div>
             </div>
         </div>
@@ -356,13 +362,12 @@
             <div class="content-wrapper">
                 <h2 data-key="s5_title">Why Invest Now?</h2>
                 <p data-key="s5_desc">Seed stage offers highest equity leverage compared to future rounds.</p>
-                
                 <table class="comp-table">
                     <thead>
                         <tr>
                             <th>Metric</th>
                             <th class="highlight-col" style="color:var(--gold-primary);">Seed (Now)</th>
-                            <th>Series A (Year 3)</th>
+                            <th>Series A (Yr 3)</th>
                             <th>Series B (Exit)</th>
                         </tr>
                     </thead>
@@ -396,68 +401,68 @@
             </div>
         </div>
 
-        <!-- Slide 6: The Deal (Tiered Slots) -->
+        <!-- Slide 6: The Deal (Tiered Benefits) -->
         <div class="slide">
             <div class="content-wrapper">
                 <h2 data-key="s6_title">The Investment Offer</h2>
-                <p data-key="s6_sub">Accumulate slots to unlock strategic benefits. <strong>1 Slot = $100k (2.5% Equity)</strong>.</p>
+                <p data-key="s6_sub">Accumulate slots to unlock higher tier benefits. <strong>1 Slot = $100k (2.5% Equity)</strong>.</p>
                 
-                <div class="tier-container">
+                <div class="deal-container">
                     <!-- 1 Slot -->
-                    <div class="tier-card">
-                        <div class="tier-header">Starter</div>
-                        <div class="tier-slots">1 Slot</div>
-                        <div class="tier-price">$100k</div>
-                        <div class="tier-divider"></div>
-                        <ul class="tier-features">
+                    <div class="deal-card">
+                        <div class="deal-header">Entry</div>
+                        <div class="deal-slots">1 Slot</div>
+                        <div class="deal-price">$100k</div>
+                        <div class="deal-divider"></div>
+                        <ul class="deal-features">
                             <li data-key="tier_1_1"><i class="fas fa-check"></i> 2.5% Equity</li>
                             <li data-key="tier_1_2"><i class="fas fa-check"></i> Common Shares</li>
                             <li data-key="tier_1_3"><i class="fas fa-check"></i> Qtr Updates</li>
                         </ul>
                     </div>
                     <!-- 2 Slots -->
-                    <div class="tier-card">
-                        <div class="tier-header">Partner</div>
-                        <div class="tier-slots">2 Slots</div>
-                        <div class="tier-price">$200k</div>
-                        <div class="tier-divider"></div>
-                        <ul class="tier-features">
+                    <div class="deal-card">
+                        <div class="deal-header">Partner</div>
+                        <div class="deal-slots">2 Slots</div>
+                        <div class="deal-price">$200k</div>
+                        <div class="deal-divider"></div>
+                        <ul class="deal-features">
                             <li data-key="tier_2_1"><i class="fas fa-check"></i> 5.0% Equity</li>
-                            <li data-key="tier_2_2"><i class="fas fa-check"></i> Advisory Role <span class="plus-badge">NEW</span></li>
-                            <li data-key="tier_2_3"><i class="fas fa-check"></i> Pref. Shares <span class="plus-badge">NEW</span></li>
+                            <li data-key="tier_2_2"><i class="fas fa-check"></i> Advisory Role <span class="badge">NEW</span></li>
+                            <li data-key="tier_2_3"><i class="fas fa-check"></i> Pref. Shares <span class="badge">NEW</span></li>
                         </ul>
                     </div>
                     <!-- 3 Slots -->
-                    <div class="tier-card active-tier">
-                        <div style="position:absolute; top:-10px; right:10px; background:var(--gold-primary); color:black; font-size:0.6rem; padding:2px 6px; border-radius:4px; font-weight:bold;">POPULAR</div>
-                        <div class="tier-header" style="color:var(--gold-primary);">Strategic</div>
-                        <div class="tier-slots">3 Slots</div>
-                        <div class="tier-price">$300k</div>
-                        <div class="tier-divider"></div>
-                        <ul class="tier-features">
+                    <div class="deal-card active-deal">
+                        <div style="position:absolute; top:-10px; left:50%; transform:translateX(-50%); background:var(--gold-primary); color:black; font-size:0.6rem; padding:2px 8px; border-radius:10px; font-weight:bold;">POPULAR</div>
+                        <div class="deal-header" style="color:var(--gold-primary);">Strategic</div>
+                        <div class="deal-slots">3 Slots</div>
+                        <div class="deal-price">$300k</div>
+                        <div class="deal-divider"></div>
+                        <ul class="deal-features">
                             <li data-key="tier_3_1"><i class="fas fa-check"></i> 7.5% Equity</li>
-                            <li data-key="tier_3_2"><i class="fas fa-check"></i> Board Observer <span class="plus-badge">NEW</span></li>
-                            <li data-key="tier_3_3"><i class="fas fa-check"></i> Monthly Data <span class="plus-badge">NEW</span></li>
+                            <li data-key="tier_3_2"><i class="fas fa-check"></i> Board Observer <span class="badge">NEW</span></li>
+                            <li data-key="tier_3_3"><i class="fas fa-check"></i> Monthly Data <span class="badge">NEW</span></li>
                         </ul>
                     </div>
                     <!-- 5 Slots -->
-                    <div class="tier-card" style="background: linear-gradient(160deg, #2a200a, #0a0a0a); border-color:var(--gold-primary);">
-                        <div class="tier-header" style="color:var(--gold-primary);">Anchor Lead</div>
-                        <div class="tier-slots">5 Slots</div>
-                        <div class="tier-price">$500k</div>
-                        <div class="tier-divider"></div>
-                        <ul class="tier-features">
+                    <div class="deal-card" style="background: linear-gradient(160deg, #2a200a, #0a0a0a); border-color:var(--gold-primary);">
+                        <div class="deal-header" style="color:var(--gold-primary);">Anchor Lead</div>
+                        <div class="deal-slots">5 Slots</div>
+                        <div class="deal-price">$500k</div>
+                        <div class="deal-divider"></div>
+                        <ul class="deal-features">
                             <li data-key="tier_5_1"><i class="fas fa-check"></i> 12.5% Equity</li>
-                            <li data-key="tier_5_2"><i class="fas fa-check"></i> Board Seat <span class="plus-badge">NEW</span></li>
-                            <li data-key="tier_5_3"><i class="fas fa-check"></i> Div. Priority <span class="plus-badge">NEW</span></li>
+                            <li data-key="tier_5_2"><i class="fas fa-check"></i> Board Seat <span class="badge">NEW</span></li>
+                            <li data-key="tier_5_3"><i class="fas fa-check"></i> Div. Priority <span class="badge">NEW</span></li>
                         </ul>
                     </div>
                 </div>
 
-                <div style="margin-top: 20px; padding: 10px; border: 1px solid #444; border-radius: 8px; width: 100%; text-align: center; background: rgba(255,255,255,0.02);">
+                <div style="margin-top: 20px; padding: 10px 20px; border: 1px solid #444; border-radius: 8px; width: 100%; text-align: center; background: rgba(255,255,255,0.02);">
                     <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 0;">
-                        <i class="fas fa-info-circle"></i> 
-                        <span data-key="deal_overflow_msg">Total 5 Slots Available. For over-subscription (>5 Slots), please contact us for a separate strategic agreement without diluting core value.</span>
+                        <i class="fas fa-info-circle" style="color:var(--gold-primary);"></i> 
+                        <span data-key="deal_overflow_msg">Total 5 Slots Available. Investments exceeding 5 slots (Over-subscription) require separate strategic agreement. Please contact us.</span>
                     </p>
                 </div>
             </div>
@@ -528,7 +533,7 @@
                 <div style="border: 1px solid var(--gold-primary); padding: 40px; border-radius: 20px; background: rgba(5, 5, 5, 0.85); text-align: center; backdrop-filter: blur(10px);">
                     <h3 style="color:#fff; margin-bottom:10px;">VivLeoN Project Lead</h3>
                     <p style="font-size: 1.5rem; color: var(--gold-primary); font-weight: 700; margin-bottom:5px;">vivleon0510@gmail.com</p>
-                    <p>+66 81 234 5678</p>
+                    <p>Telegram @vivleon</p>
                     <a href="mailto:vivleon0510@gmail.com" style="display: inline-block; margin-top: 30px; padding: 15px 50px; background: var(--gold-primary); color: #000; text-decoration: none; font-weight: 800; border-radius: 30px; transition: 0.3s; text-transform: uppercase;">
                         <span data-key="s9_cta">Request Term Sheet</span>
                     </a>
