@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReachGold-AI: Strategic Investment Proposal</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;500;700&family=Sarabun:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-secondary: #AA8A2E;
+            --gold-light: #F9F1D0;
+            --bg-deep: #050505;
+            --bg-card: rgba(20, 20, 20, 0.7);
+            --text-main: #EAEAEA;
+            --text-muted: #B0B0B0;
+            --danger-red: #FF3333;
+            --success-green: #00C853;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', 'Sarabun', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow: hidden; 
+        }
+
+        /* --- Background Animation --- */
+        .bg-animate {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1200 0%, #000000 100%);
+        }
+
+        .confidential-badge {
+            position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%);
+            border: 1px solid var(--danger-red); color: var(--danger-red);
+            padding: 4px 12px; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+            z-index: 1001; background: rgba(0,0,0,0.9); text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(255, 50, 50, 0.2);
+        }
+
+        /* --- Header --- */
+        .top-bar {
+            position: fixed; top: 0; width: 100%; height: 60px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 30px; z-index: 1000;
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-img { height: 35px; width: auto; object-fit: contain; }
+        .logo-text { font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold-primary); font-size: 1.1rem; letter-spacing: 1px;}
+        
+        .lang-controls { display: flex; gap: 5px; }
+        .lang-btn {
+            background: rgba(255,255,255,0.05); border: 1px solid #444;
+            color: #888; padding: 4px 10px; border-radius: 4px;
+            cursor: pointer; font-size: 0.7rem; transition: 0.3s;
+        }
+        .lang-btn.active { border-color: var(--gold-primary); color: var(--gold-primary); background: rgba(212, 175, 55, 0.1); }
+
+        /* --- Navigation --- */
+        .nav-arrow {
+            position: fixed; top: 50%; transform: translateY(-50%);
+            font-size: 2rem; color: rgba(255,255,255,0.2); cursor: pointer;
+            z-index: 100; transition: 0.3s; padding: 10px;
+            border-radius: 50%;
+        }
+        .nav-arrow:hover { color: var(--gold-primary); background: rgba(212,175,55,0.1); text-shadow: 0 0 10px var(--gold-primary); }
+        .prev { left: 15px; }
+        .next { right: 15px; }
+
+        /* --- Slide Container --- */
+        #deck-container { width: 100vw; height: 100vh; position: relative; }
+        
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            padding: 70px 5% 40px 5%; 
+            display: flex; flex-direction: column; align-items: center;
+            opacity: 0; pointer-events: none; z-index: 0;
+            transition: opacity 0.5s ease-in-out;
+            justify-content: center; 
+            overflow-y: auto;
+        }
+        
+        .slide.active { opacity: 1; pointer-events: auto; z-index: 10; }
+
+        /* --- Background Images --- */
+        #slide-3 { /* Ecosystem */
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)), url('https://i.ibb.co/21ZdhHXV/Kakao-Talk-20251021-144436640-02.jpg');
+            background-size: cover; background-position: center;
+        }
+        #slide-contact { /* Contact */
+            background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.7)), url('https://i.ibb.co/h1VT709W/Kakao-Talk-20251021-144436640-01.jpg');
+            background-size: cover; background-position: center;
+        }
+
+        /* --- Content Layouts --- */
+        .content-wrapper {
+            width: 100%; max-width: 1200px;
+            display: flex; flex-direction: column; align-items: center;
+            height: 100%; justify-content: center;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif; font-size: clamp(2.5rem, 5vw, 4.5rem);
+            background: linear-gradient(to right, #D4AF37, #FFF, #D4AF37);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 10px; text-align: center;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+        }
+        h2 {
+            font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+            color: #fff; margin-bottom: 15px; text-align: center;
+            border-bottom: 2px solid var(--gold-primary); padding-bottom: 5px;
+        }
+        p {
+            font-size: clamp(0.9rem, 1.1vw, 1.1rem); color: var(--text-muted); line-height: 1.5;
+            text-align: center; max-width: 900px; margin-bottom: 20px;
+        }
+
+        /* --- Grid System --- */
+        .grid { display: grid; width: 100%; gap: 20px; }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+
+        .card {
+            background: var(--bg-card); border: 1px solid #333; border-radius: 10px;
+            padding: 20px; transition: 0.3s; position: relative;
+            display: flex; flex-direction: column; justify-content: flex-start;
+            backdrop-filter: blur(5px);
+        }
+        .card:hover {
+            border-color: var(--gold-primary); transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.1);
+        }
+        .card-icon { font-size: 2rem; color: var(--gold-primary); margin-bottom: 10px; }
+        .card h3 { font-size: 1.1rem; margin-bottom: 5px; color: #fff; }
+        .card p { text-align: left; font-size: 0.85rem; margin-bottom: 0; color: #ccc; }
+
+        /* --- Investment Tier Cards (Stacked Logic) --- */
+        .tier-container {
+            display: flex; justify-content: center; gap: 15px; width: 100%; flex-wrap: nowrap;
+            margin-top: 10px; align-items: stretch;
+        }
+        .tier-card {
+            flex: 1; background: linear-gradient(160deg, #151515, #0a0a0a);
+            border: 1px solid #444; border-radius: 8px; padding: 15px 10px;
+            text-align: center; min-width: 0; transition: 0.3s; position: relative;
+            display: flex; flex-direction: column;
+        }
+        .tier-card:hover { transform: scale(1.03); border-color: var(--gold-primary); z-index: 2; }
+        .tier-card.active-tier { border: 2px solid var(--gold-primary); background: linear-gradient(160deg, #252010, #0a0a0a); }
+        
+        .tier-header { font-size: 0.8rem; color: #888; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 1px;}
+        .tier-slots { font-size: 1.2rem; font-weight: bold; color: #fff; margin-bottom: 5px; }
+        .tier-price { font-family: 'Cinzel'; font-size: 1.1rem; color: var(--gold-primary); margin-bottom: 10px; }
+        .tier-divider { height: 1px; background: #333; margin: 10px 0; }
+        .tier-features { list-style: none; padding: 0; text-align: left; font-size: 0.75rem; color: #ccc; margin-top: auto; }
+        .tier-features li { padding: 4px 0; border-bottom: 1px solid #222; display: flex; align-items: flex-start; }
+        .tier-features i { color: var(--success-green); margin-right: 5px; margin-top: 3px; font-size: 0.7rem; }
+        .plus-badge { background: var(--success-green); color: #000; font-size: 0.6rem; padding: 1px 4px; border-radius: 3px; margin-left: 5px; font-weight: bold;}
+
+        /* --- Comparison Table --- */
+        .comp-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+        .comp-table th, .comp-table td { padding: 10px; border-bottom: 1px solid #333; text-align: center; color: #ccc; }
+        .comp-table th { background: rgba(212, 175, 55, 0.1); color: var(--gold-primary); border-top: 2px solid var(--gold-primary); }
+        .comp-table td:first-child { text-align: left; font-weight: bold; color: #fff; border-right: 1px solid #333; width: 30%; }
+        .highlight-col { background: rgba(0, 200, 83, 0.05); border-left: 1px solid #333; border-right: 1px solid #333;}
+
+        /* --- Simulator --- */
+        .sim-box {
+            background: rgba(255,255,255,0.03); border: 1px solid #333; border-radius: 12px;
+            padding: 20px; width: 100%; max-width: 700px; margin: 0 auto;
+        }
+        .sim-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .sim-label { font-size: 0.9rem; color: #fff; width: 120px; }
+        .sim-val-display { font-family: 'Cinzel'; color: var(--gold-primary); font-size: 1.1rem; width: 100px; text-align: right; }
+        input[type=range] { flex: 1; margin: 0 15px; accent-color: var(--gold-primary); cursor: pointer; height: 4px; }
+        
+        .sim-results { display: flex; justify-content: space-around; margin-top: 20px; padding-top: 15px; border-top: 1px solid #333; }
+        .sim-res-item h4 { color: #888; font-size: 0.8rem; margin-bottom: 5px; }
+        .sim-res-item div { font-size: 1.5rem; font-weight: bold; color: #fff; font-family: 'Cinzel'; }
+
+        /* --- Financial Table --- */
+        .fin-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; color: #ddd; margin-top: 5px; }
+        .fin-table th, .fin-table td { padding: 8px; border-bottom: 1px solid #333; text-align: right; }
+        .fin-table td:first-child { text-align: left; color: #aaa; }
+        .fin-table th { color: var(--gold-primary); border-bottom: 2px solid var(--gold-primary); text-align: center; }
+        .profit { color: var(--success-green); } .loss { color: var(--danger-red); }
+
+        /* --- Chart Box --- */
+        .chart-box {
+            position: relative; height: 250px; width: 100%;
+            background: rgba(255,255,255,0.02); border-radius: 12px; padding: 10px;
+        }
+
+        /* --- Mobile --- */
+        @media (max-width: 768px) {
+            body { overflow-y: auto; }
+            #deck-container { height: auto; display: block; }
+            .slide {
+                position: relative; height: auto; min-height: 100vh;
+                padding: 80px 20px; transform: none !important; opacity: 1 !important;
+                border-bottom: 1px solid #222;
+            }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .tier-container { flex-direction: column; }
+            .tier-card { width: 100%; margin-bottom: 10px; }
+            .nav-arrow { display: none; }
+            .logo-text { display: none; }
+            h1 { font-size: 1.8rem; }
+            .comp-table, .fin-table { font-size: 0.75rem; }
+            .sim-row { flex-direction: column; align-items: stretch; gap: 5px; }
+            .sim-results { flex-direction: column; gap: 15px; }
+            .chart-box { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animate"></div>
+    <div class="confidential-badge">CONFIDENTIAL: INVESTOR EYES ONLY</div>
+
+    <!-- Header -->
+    <div class="top-bar">
+        <div class="logo-container">
+            <img src="https://i.ibb.co/yn8qfCgt/logo.png" alt="ReachGold Logo" class="logo-img">
+            <div class="logo-text">REACHGOLD</div>
+        </div>
+        <div class="lang-controls">
+            <button class="lang-btn active" onclick="setLang('en')">EN</button>
+            <button class="lang-btn" onclick="setLang('th')">TH</button>
+            <button class="lang-btn" onclick="setLang('kr')">KR</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-arrow prev" onclick="moveSlide(-1)"><i class="fas fa-chevron-left"></i></div>
+    <div class="nav-arrow next" onclick="moveSlide(1)"><i class="fas fa-chevron-right"></i></div>
+
+    <div id="deck-container">
+
+        <!-- Slide 1: Main Title (Cleaned Background) -->
+        <div class="slide active" id="slide-1">
+            <div class="content-wrapper">
+                <div style="margin-bottom: 30px;">
+                    <i class="fas fa-gem" style="font-size: 5rem; color: var(--gold-primary); filter: drop-shadow(0 0 20px rgba(212,175,55,0.5));"></i>
+                </div>
+                <h1 data-key="s1_title">ReachGold-AI</h1>
+                <h2 data-key="s1_sub" style="border:none; color: #ccc; font-size: 1.3rem;">Strategic Seed Investment Proposal</h2>
+                <p data-key="s1_desc">
+                    Own a stake in Southeast Asia's first <strong>Asset-Backed Fintech</strong>.<br>
+                    Bridging the $15B Gold Market with AI-driven accessibility.
+                </p>
+                <div style="margin-top: 30px; border: 1px solid var(--gold-primary); padding: 10px 30px; border-radius: 30px; color: var(--gold-primary); background: rgba(212,175,55,0.1);">
+                    <i class="fas fa-lock"></i> <span data-key="s1_status">5 Strategic Slots Available</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Why Now? -->
+        <div class="slide">
+            <div class="content-wrapper">
+                <h2 data-key="s2_title">Why Now? The Perfect Storm</h2>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <i class="fas fa-arrow-trend-up card-icon" style="color: var(--danger-red);"></i>
+                        <h3 data-key="s2_c1_t">Inflation Panic</h3>
+                        <p data-key="s2_c1_d">Fiat currency is losing value. SEA middle-class is desperate for safe havens, but gold bars are too expensive.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-mobile-screen-button card-icon"></i>
+                        <h3 data-key="s2_c2_t">Digital Adoption</h3>
+                        <p data-key="s2_c2_d">Thailand has 97% mobile banking usage. The infrastructure is ready for a "Super App" for gold.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-shield-cat card-icon" style="color: var(--success-green);"></i>
+                        <h3 data-key="s2_c3_t">Trust Vacuum</h3>
+                        <p data-key="s2_c3_d">Crypto is volatile. Investors demand digital assets backed by REAL inventory (1:1).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Ecosystem (With Photo) -->
+        <div class="slide" id="slide-3">
+            <div class="content-wrapper">
+                <h2 data-key="s3_title" style="text-shadow: 0 0 10px #000;">The ReachGold Ecosystem</h2>
+                <div class="grid grid-2">
+                    <div style="background: rgba(0,0,0,0.85); padding: 25px; border-radius: 12px; border: 1px solid #444; backdrop-filter: blur(5px);">
+                        <div style="display:flex; gap:15px; margin-bottom: 20px;">
+                            <i class="fas fa-robot" style="font-size:1.8rem; color:#3b82f6;"></i>
+                            <div>
+                                <h3 data-key="s3_f1_t">SafeStart AI</h3>
+                                <p data-key="s3_f1_d">One-click risk profiling & auto-invest from $2.</p>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:15px; margin-bottom: 20px;">
+                            <i class="fas fa-file-shield" style="font-size:1.8rem; color:#00C853;"></i>
+                            <div>
+                                <h3 data-key="s3_f2_t">RG-CP Insurance</h3>
+                                <p data-key="s3_f2_d">Proprietary insurance protects principal against volatility.</p>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:15px;">
+                            <i class="fas fa-coins" style="font-size:1.8rem; color:var(--gold-primary);"></i>
+                            <div>
+                                <h3 data-key="s3_f3_t">GoldBits™</h3>
+                                <p data-key="s3_f3_d">Gamified rewards system to offset fees & drive retention.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div><!-- Spacer --></div> 
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Business Model -->
+        <div class="slide">
+            <div class="content-wrapper">
+                <h2 data-key="s4_title">Monetization Engine</h2>
+                <div class="grid grid-3">
+                    <div class="card" style="border-top: 3px solid var(--gold-primary);">
+                        <h3 data-key="s4_c1_t">Trading Spread</h3>
+                        <div style="font-size:1.2rem; font-weight:bold; color:var(--gold-primary); margin-bottom:5px;">0.5% - 1.0%</div>
+                        <p data-key="s4_c1_d">Bid/Ask spread on every transaction. High frequency volume revenue.</p>
+                    </div>
+                    <div class="card" style="border-top: 3px solid var(--success-green);">
+                        <h3 data-key="s4_c2_t">Insurance Premium</h3>
+                        <div style="font-size:1.2rem; font-weight:bold; color:var(--success-green); margin-bottom:5px;">1% - 3%</div>
+                        <p data-key="s4_c2_d">Fee for 'Loss-Stop' protection. AI ensures underwriting margin safety.</p>
+                    </div>
+                    <div class="card" style="border-top: 3px solid #3b82f6;">
+                        <h3 data-key="s4_c3_t">Hybrid Model</h3>
+                        <div style="font-size:1.2rem; font-weight:bold; color:#3b82f6; margin-bottom:5px;">Ads + Minting</div>
+                        <p data-key="s4_c3_d">Ads for free users + Minting/Delivery fees for physical gold withdrawal (>1g).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Why Seed? (Table) -->
+        <div class="slide">
+            <div class="content-wrapper">
+                <h2 data-key="s5_title">Why Invest Now?</h2>
+                <p data-key="s5_desc">Seed stage offers highest equity leverage compared to future rounds.</p>
+                
+                <table class="comp-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th class="highlight-col" style="color:var(--gold-primary);">Seed (Now)</th>
+                            <th>Series A (Year 3)</th>
+                            <th>Series B (Exit)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-key="tbl_cap">Valuation Cap</td>
+                            <td class="highlight-col" style="font-weight:bold;">$4M</td>
+                            <td>$20M</td>
+                            <td>$50M+</td>
+                        </tr>
+                        <tr>
+                            <td data-key="tbl_eq">Equity / $100k</td>
+                            <td class="highlight-col" style="color:var(--success-green); font-weight:bold;">2.5%</td>
+                            <td>0.5%</td>
+                            <td>0.2%</td>
+                        </tr>
+                        <tr>
+                            <td data-key="tbl_mult">Multiplier</td>
+                            <td class="highlight-col" style="font-family:'Cinzel';">12.5x</td>
+                            <td>2.5x</td>
+                            <td>1x</td>
+                        </tr>
+                        <tr>
+                            <td data-key="tbl_perk">Strategic Perks</td>
+                            <td class="highlight-col">Full Data + Observer</td>
+                            <td>Standard Rights</td>
+                            <td>None</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 6: The Deal (Tiered Slots) -->
+        <div class="slide">
+            <div class="content-wrapper">
+                <h2 data-key="s6_title">The Investment Offer</h2>
+                <p data-key="s6_sub">Accumulate slots to unlock strategic benefits. <strong>1 Slot = $100k (2.5% Equity)</strong>.</p>
+                
+                <div class="tier-container">
+                    <!-- 1 Slot -->
+                    <div class="tier-card">
+                        <div class="tier-header">Starter</div>
+                        <div class="tier-slots">1 Slot</div>
+                        <div class="tier-price">$100k</div>
+                        <div class="tier-divider"></div>
+                        <ul class="tier-features">
+                            <li data-key="tier_1_1"><i class="fas fa-check"></i> 2.5% Equity</li>
+                            <li data-key="tier_1_2"><i class="fas fa-check"></i> Common Shares</li>
+                            <li data-key="tier_1_3"><i class="fas fa-check"></i> Qtr Updates</li>
+                        </ul>
+                    </div>
+                    <!-- 2 Slots -->
+                    <div class="tier-card">
+                        <div class="tier-header">Partner</div>
+                        <div class="tier-slots">2 Slots</div>
+                        <div class="tier-price">$200k</div>
+                        <div class="tier-divider"></div>
+                        <ul class="tier-features">
+                            <li data-key="tier_2_1"><i class="fas fa-check"></i> 5.0% Equity</li>
+                            <li data-key="tier_2_2"><i class="fas fa-check"></i> Advisory Role <span class="plus-badge">NEW</span></li>
+                            <li data-key="tier_2_3"><i class="fas fa-check"></i> Pref. Shares <span class="plus-badge">NEW</span></li>
+                        </ul>
+                    </div>
+                    <!-- 3 Slots -->
+                    <div class="tier-card active-tier">
+                        <div style="position:absolute; top:-10px; right:10px; background:var(--gold-primary); color:black; font-size:0.6rem; padding:2px 6px; border-radius:4px; font-weight:bold;">POPULAR</div>
+                        <div class="tier-header" style="color:var(--gold-primary);">Strategic</div>
+                        <div class="tier-slots">3 Slots</div>
+                        <div class="tier-price">$300k</div>
+                        <div class="tier-divider"></div>
+                        <ul class="tier-features">
+                            <li data-key="tier_3_1"><i class="fas fa-check"></i> 7.5% Equity</li>
+                            <li data-key="tier_3_2"><i class="fas fa-check"></i> Board Observer <span class="plus-badge">NEW</span></li>
+                            <li data-key="tier_3_3"><i class="fas fa-check"></i> Monthly Data <span class="plus-badge">NEW</span></li>
+                        </ul>
+                    </div>
+                    <!-- 5 Slots -->
+                    <div class="tier-card" style="background: linear-gradient(160deg, #2a200a, #0a0a0a); border-color:var(--gold-primary);">
+                        <div class="tier-header" style="color:var(--gold-primary);">Anchor Lead</div>
+                        <div class="tier-slots">5 Slots</div>
+                        <div class="tier-price">$500k</div>
+                        <div class="tier-divider"></div>
+                        <ul class="tier-features">
+                            <li data-key="tier_5_1"><i class="fas fa-check"></i> 12.5% Equity</li>
+                            <li data-key="tier_5_2"><i class="fas fa-check"></i> Board Seat <span class="plus-badge">NEW</span></li>
+                            <li data-key="tier_5_3"><i class="fas fa-check"></i> Div. Priority <span class="plus-badge">NEW</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 10px; border: 1px solid #444; border-radius: 8px; width: 100%; text-align: center; background: rgba(255,255,255,0.02);">
+                    <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 0;">
+                        <i class="fas fa-info-circle"></i> 
+                        <span data-key="deal_overflow_msg">Total 5 Slots Available. For over-subscription (>5 Slots), please contact us for a separate strategic agreement without diluting core value.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: ROI Simulator -->
+        <div class="slide">
+            <div class="content-wrapper">
+                <h2 data-key="s7_title">ROI Simulator</h2>
+                <div class="sim-box">
+                    <div class="sim-row">
+                        <div class="sim-label" data-key="sim_inv">Investment Amount</div>
+                        <input type="range" id="investInput" min="100000" max="500000" step="100000" value="100000">
+                        <div class="sim-val-display" id="investDisplay">$100k</div>
+                    </div>
+                    <div class="sim-row">
+                        <div class="sim-label" data-key="sim_time">Target Exit</div>
+                        <input type="range" id="timeInput" min="1" max="3" step="1" value="2">
+                        <div class="sim-val-display" id="timeDisplay" style="color:var(--success-green); font-size:0.9rem;">Series A</div>
+                    </div>
+                    
+                    <div class="sim-results">
+                        <div class="sim-res-item">
+                            <h4 data-key="sim_mult">Multiplier</h4>
+                            <div id="simMultiplier">5x</div>
+                        </div>
+                        <div class="sim-res-item">
+                            <h4 data-key="sim_val">Projected Value</h4>
+                            <div id="simValue" style="color:var(--gold-primary);">$500k</div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.8rem; color: #666;">* Based on projected valuation growth. Past performance is not indicative of future results.</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Financials -->
+        <div class="slide" id="slide-7">
+            <div class="content-wrapper">
+                <h2 data-key="s8_title">Financial Projections</h2>
+                <div class="grid grid-2">
+                    <div class="chart-box">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                    <div>
+                        <table class="fin-table">
+                            <thead>
+                                <tr><th>Metric ($M)</th><th>Yr 1</th><th>Yr 2</th><th>Yr 3</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td data-key="ft_rev">Revenue</td><td>0.5</td><td>3.5</td><td>12.0</td></tr>
+                                <tr><td data-key="ft_net">Net Profit</td><td class="loss">(0.8)</td><td class="loss">(0.2)</td><td class="profit">3.5</td></tr>
+                            </tbody>
+                        </table>
+                        <div style="margin-top:15px; padding:10px; border-left:3px solid var(--success-green); background:rgba(0,200,83,0.1); font-size:0.8rem;">
+                            <strong style="color:var(--success-green);">Dividend Policy:</strong>
+                            <span data-key="s8_policy">30% Net Profit distributed from Year 3 to ensure liquidity.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Contact (With Photo) -->
+        <div class="slide" id="slide-contact">
+            <div class="content-wrapper">
+                <h2 data-key="s9_title">Secure Your Spot</h2>
+                <div style="border: 1px solid var(--gold-primary); padding: 40px; border-radius: 20px; background: rgba(5, 5, 5, 0.85); text-align: center; backdrop-filter: blur(10px);">
+                    <h3 style="color:#fff; margin-bottom:10px;">VivLeoN Project Lead</h3>
+                    <p style="font-size: 1.5rem; color: var(--gold-primary); font-weight: 700; margin-bottom:5px;">vivleon0510@gmail.com</p>
+                    <p>+66 81 234 5678</p>
+                    <a href="mailto:vivleon0510@gmail.com" style="display: inline-block; margin-top: 30px; padding: 15px 50px; background: var(--gold-primary); color: #000; text-decoration: none; font-weight: 800; border-radius: 30px; transition: 0.3s; text-transform: uppercase;">
+                        <span data-key="s9_cta">Request Term Sheet</span>
+                    </a>
+                </div>
+                <div style="margin-top: 50px; font-size: 0.7rem; color: #fff;">
+                    &copy; 2026 ReachGold AI. All Rights Reserved. Not a public offering.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- Logic & Content --- */
+        const contentData = {
+            en: {
+                s1_title: "ReachGold-AI", s1_sub: "Strategic Seed Investment Proposal", s1_desc: "Own a stake in SEA's first Asset-Backed Fintech. Bridging the $15B Gold Market with AI.", s1_status: "5 Strategic Slots Available",
+                s2_title: "Why Now?", s2_c1_t: "Inflation", s2_c1_d: "Fiat dropping. Gold is the hedge.", s2_c2_t: "Digital Ready", s2_c2_d: "97% mobile banking usage in TH.", s2_c3_t: "Trust", s2_c3_d: "Backed by REAL gold inventory.",
+                s3_title: "The Ecosystem", s3_f1_t: "SafeStart", s3_f1_d: "Auto-invest from $2.", s3_f2_t: "Insurance", s3_f2_d: "Protects principal.", s3_f3_t: "GoldBits", s3_f3_d: "Gamified rewards.",
+                s4_title: "Revenue Model", s4_c1_t: "Trading Spread", s4_c1_d: "High freq revenue.", s4_c2_t: "Insurance", s4_c2_d: "Margin safety.", s4_c3_t: "Hybrid", s4_c3_d: "Ads + Physical Minting.",
+                s5_title: "Why Invest Now?", s5_desc: "Seed stage offers highest equity leverage.", tbl_cap: "Valuation Cap", tbl_eq: "Equity / $100k", tbl_mult: "Potential Multiplier", tbl_perk: "Perks",
+                s6_title: "The Investment Offer", s6_sub: "Accumulate slots to unlock strategic benefits. 1 Slot = $100k (2.5% Equity).", 
+                tier_1_1: "2.5% Equity", tier_1_2: "Common Shares", tier_1_3: "Qtr Updates",
+                tier_2_1: "5.0% Equity", tier_2_2: "Advisory Role", tier_2_3: "Pref. Shares",
+                tier_3_1: "7.5% Equity", tier_3_2: "Board Observer", tier_3_3: "Monthly Data",
+                tier_5_1: "12.5% Equity", tier_5_2: "Board Seat", tier_5_3: "Div. Priority",
+                deal_overflow_msg: "Total 5 Slots Available. For over-subscription (>5 Slots), please contact us for a separate strategic agreement without diluting core value.",
+                s7_title: "ROI Simulator", s7_desc: "Estimate potential returns.", sim_inv: "Investment", sim_time: "Exit Target", sim_mult: "Multiplier", sim_val: "Projected Value",
+                s8_title: "Financials", s8_policy: "30% Net Profit dividends from Year 3.", ft_rev: "Revenue", ft_net: "Net Profit",
+                s9_title: "Secure Your Spot", s9_cta: "Request Term Sheet"
+            },
+            th: {
+                s1_title: "ReachGold-AI", s1_sub: "ข้อเสนอการลงทุนเชิงกลยุทธ์", s1_desc: "เป็นเจ้าของ Fintech ทองคำรายแรกในอาเซียน", s1_status: "ว่าง 5 ที่นั่ง",
+                s2_title: "ทำไมต้องตอนนี้?", s2_c1_t: "เงินเฟ้อ", s2_c1_d: "ค่าเงินลด ทองคำคือทางออก", s2_c2_t: "ดิจิทัล", s2_c2_d: "คนไทยใช้ Mobile Banking 97%", s2_c3_t: "ความเชื่อมั่น", s2_c3_d: "ต้องมีทองคำจริงหนุนหลัง",
+                s3_title: "ระบบนิเวศ", s3_f1_t: "SafeStart", s3_f1_d: "เริ่มลงทุน $2", s3_f2_t: "ประกันภัย", s3_f2_d: "คุ้มครองเงินต้น", s3_f3_t: "GoldBits", s3_f3_d: "ระบบรางวัล",
+                s4_title: "โมเดลรายได้", s4_c1_t: "ส่วนต่างราคา", s4_c1_d: "กำไรจาก Spread", s4_c2_t: "ประกันภัย", s4_c2_d: "กำไรส่วนเพิ่ม", s4_c3_t: "ผสมผสาน", s4_c3_d: "โฆษณา + ค่ากำเหน็จ",
+                s5_title: "ทำไมต้องรอบ Seed?", s5_desc: "โอกาสได้รับหุ้นมากที่สุดในตอนนี้", tbl_cap: "มูลค่าบริษัท", tbl_eq: "หุ้นต่อ $100k", tbl_mult: "ตัวคูณผลตอบแทน", tbl_perk: "สิทธิพิเศษ",
+                s6_title: "ข้อเสนอการลงทุน", s6_sub: "สะสมสล็อตเพื่อสิทธิประโยชน์ 1 สล็อต = $100k", 
+                tier_1_1: "หุ้น 2.5%", tier_1_2: "หุ้นสามัญ", tier_1_3: "อัพเดทรายไตรมาส",
+                tier_2_1: "หุ้น 5.0%", tier_2_2: "บทบาทที่ปรึกษา", tier_2_3: "หุ้นบุริมสิทธิ",
+                tier_3_1: "หุ้น 7.5%", tier_3_2: "ผู้สังเกตการณ์บอร์ด", tier_3_3: "ข้อมูลรายเดือน",
+                tier_5_1: "หุ้น 12.5%", tier_5_2: "ที่นั่งในบอร์ด", tier_5_3: "สิทธิรับปันผลก่อน",
+                deal_overflow_msg: "สำหรับการลงทุนเกินจำนวนสล็อตที่มี (Oversubscription) โปรดติดต่อเราโดยตรงเพื่อข้อเสนอพิเศษ",
+                s7_title: "คำนวณผลตอบแทน", s7_desc: "ประเมินกำไรคาดการณ์", sim_inv: "เงินลงทุน", sim_time: "เป้าหมาย Exit", sim_mult: "ตัวคูณ", sim_val: "มูลค่าคาดการณ์",
+                s8_title: "การเงิน", s8_policy: "ปันผล 30% ของกำไรตั้งแต่ปีที่ 3", ft_rev: "รายได้", ft_net: "กำไรสุทธิ",
+                s9_title: "ติดต่อเรา", s9_cta: "ขอรายละเอียด"
+            },
+            kr: {
+                s1_title: "ReachGold-AI", s1_sub: "전략적 Seed 투자 제안", s1_desc: "동남아 최초 실물 기반 핀테크의 초기 지분을 확보하세요.", s1_status: "전략 슬롯 5개 오픈",
+                s2_title: "왜 지금인가?", s2_c1_t: "인플레이션", s2_c1_d: "화폐가치 하락, 금 수요 폭증.", s2_c2_t: "디지털 인프라", s2_c2_d: "태국 모바일 뱅킹 97% 사용.", s2_c3_t: "신뢰", s2_c3_d: "실물 재고 기반 자산 선호.",
+                s3_title: "에코시스템", s3_f1_t: "SafeStart", s3_f1_d: "$2 소액 자동 투자.", s3_f2_t: "보험", s3_f2_d: "원금 손실 방어.", s3_f3_t: "GoldBits", s3_f3_d: "게이미피케이션 보상.",
+                s4_title: "수익 모델", s4_c1_t: "거래 스프레드", s4_c1_d: "매수/매도 차익.", s4_c2_t: "보험료", s4_c2_d: "고마진 리스크 방어.", s4_c3_t: "하이브리드", s4_c3_d: "광고 및 실물 인출료.",
+                s5_title: "왜 Seed인가?", s5_desc: "지금이 가장 높은 지분율을 확보할 기회입니다.", tbl_cap: "기업 가치", tbl_eq: "$100k당 지분", tbl_mult: "예상 수익배수", tbl_perk: "추가 혜택",
+                s6_title: "투자 오퍼링", s6_sub: "슬롯 누적 시 전략적 혜택 추가. 1 Slot = $100k.",
+                tier_1_1: "지분 2.5%", tier_1_2: "보통주", tier_1_3: "분기 리포트",
+                tier_2_1: "지분 5.0%", tier_2_2: "자문 역할", tier_2_3: "상환전환우선주",
+                tier_3_1: "지분 7.5%", tier_3_2: "이사회 참관", tier_3_3: "월간 데이터",
+                tier_5_1: "지분 12.5%", tier_5_2: "이사회 의석", tier_5_3: "배당 우선권",
+                deal_overflow_msg: "잔여 슬롯을 초과하는 투자(Oversubscription)에 대해서는 별도로 문의 부탁드립니다. 핵심 가치를 희석하지 않는 선에서 전략적 협의가 가능합니다.",
+                s7_title: "ROI 시뮬레이터", s7_desc: "투자 금액에 따른 예상 수익 확인.", sim_inv: "투자 금액", sim_time: "회수 시점", sim_mult: "수익 배수", sim_val: "예상 가치",
+                s8_title: "재무 계획", s8_policy: "3년차부터 순이익 30% 배당.", ft_rev: "매출", ft_net: "순이익",
+                s9_title: "문의하기", s9_cta: "텀시트 요청"
+            }
+        };
+
+        let currentLang = 'en';
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.innerText.toLowerCase() === lang));
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if(contentData[lang][key]) el.innerHTML = contentData[lang][key];
+            });
+            updateCharts();
+        }
+
+        function moveSlide(dir) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            slides[currentSlide].scrollTop = 0; 
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') moveSlide(1);
+            if (e.key === 'ArrowLeft') moveSlide(-1);
+        });
+
+        /* --- Simulator Logic --- */
+        const investInput = document.getElementById('investInput');
+        const timeInput = document.getElementById('timeInput');
+        
+        function updateSim() {
+            const amount = parseInt(investInput.value);
+            const time = parseInt(timeInput.value);
+            let mult = 1;
+            let label = "";
+
+            if(time === 1) { mult = 3; label = "Pre-A (Yr 2)"; }
+            else if(time === 2) { mult = 5; label = "Series A (Yr 3)"; }
+            else if(time === 3) { mult = 12; label = "Series B (Exit)"; }
+
+            const finalVal = amount * mult;
+
+            document.getElementById('investDisplay').innerText = "$" + (amount/1000) + "k";
+            document.getElementById('timeDisplay').innerText = label;
+            document.getElementById('simMultiplier').innerText = mult + "x";
+            document.getElementById('simValue').innerText = "$" + (finalVal/1000) + "k";
+        }
+
+        investInput.addEventListener('input', updateSim);
+        timeInput.addEventListener('input', updateSim);
+        updateSim();
+
+        /* --- Chart --- */
+        let growthChart;
+
+        function initCharts() {
+            Chart.defaults.color = '#aaa';
+            Chart.defaults.font.family = 'Inter';
+            
+            const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+            growthChart = new Chart(ctxGrowth, {
+                type: 'bar',
+                data: {
+                    labels: ['Yr 1', 'Yr 2', 'Yr 3', 'Yr 4'],
+                    datasets: [
+                        { label: 'Revenue ($M)', data: [0.5, 3.5, 12, 28], backgroundColor: '#D4AF37' },
+                        { label: 'Profit ($M)', data: [-0.8, -0.2, 3.5, 11], type: 'line', borderColor: '#00C853', borderWidth: 3 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(255,255,255,0.05)' } } } }
+            });
+        }
+
+        function updateCharts() {
+            if(growthChart) growthChart.update();
+        }
+
+        // Initialize immediately
+        window.addEventListener('load', initCharts);
+        setLang('en');
+
+    </script>
+</body>
+</html>
